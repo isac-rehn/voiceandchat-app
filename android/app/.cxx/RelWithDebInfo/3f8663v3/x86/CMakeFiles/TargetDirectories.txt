@@ -1,0 +1,2 @@
+D:/EnigmaNex Projects/chat_app_v2/android/app/.cxx/RelWithDebInfo/3f8663v3/x86/CMakeFiles/edit_cache.dir
+D:/EnigmaNex Projects/chat_app_v2/android/app/.cxx/RelWithDebInfo/3f8663v3/x86/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+
+class ChatAppbar extends StatelessWidget implements PreferredSizeWidget {
+  const ChatAppbar({super.key});
+
+  @override
+  Size get preferredSize => Size.fromHeight(70);
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    return AppBar(
+      backgroundColor: Colors.black,
+      elevation: 0,
+      leading: IconButton(
+        icon: Icon(Icons.arrow_back_ios_new_outlined, color: Colors.white),
+        onPressed: () => Navigator.of(context).pop(),
+      ),
+      title: Row(
+        children: [
+          CircleAvatar(
+            radius: 22,
+            backgroundImage: AssetImage("assets/jpg/profile.jpg"),
+          ),
+          SizedBox(width: screenWidth * 0.02),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Mentisa",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Row(
+                children: [
+                  Icon(Icons.circle, color: Colors.green, size: 10),
+                  SizedBox(width: 4),
+                  Text(
+                    "Online",
+                    style: TextStyle(color: Colors.green, fontSize: 14),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

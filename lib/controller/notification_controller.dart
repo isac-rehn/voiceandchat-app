@@ -1,0 +1,43 @@
+import 'package:chat_app/constants/models/notification_model.dart';
+import 'package:chat_app/constants/notification_data.dart';
+import 'package:get/get.dart';
+
+class NotificationController extends GetxController {
+  var notifications = NotificationData.notifications;
+  void markAllAsRead() {
+    notifications.forEach((notification) {
+      notification.isUnread.value = false;
+    });
+    notifications.refresh();
+  }
+
+  void deleteNotification(int index) {
+    if (index >= 0 && index < notifications.length) {
+      notifications.removeAt(index);
+      notifications.refresh();
+      Get.snackbar("Notification", "Deleted successfully");
+    }
+  }
+
+  void clearAllNotifications() {
+    notifications.clear();
+    notifications.refresh();
+    Get.snackbar("Notifications", "All notifications cleared");
+  }
+
+  var isMuted = false.obs;
+
+  void toggleMuteNotifications() {
+    isMuted.value = !isMuted.value;
+  }
+
+  void acceptNotification(NotificationModel notification) {
+    print("Accepted: ${notification.title}");
+  }
+
+  void declineNotification(NotificationModel notification) {
+    notifications.remove(notification);
+    notifications.refresh();
+    print("Declined: ${notification.title}");
+  }
+}
